@@ -59,7 +59,7 @@
       lib = import ./lib { inherit lib inputs pkgsFor; };
 
       nixosConfigurations = mapAttrs self.lib.mkHost {
-        nixos = { };
+        thor = { };
       };
 
       homeModules.default = ./modules/home;
