@@ -157,4 +157,6 @@
     user = "luana";
     useHostPHP = true;
   };
+
+  age.secrets.rootCA-key.enable = true;
 }

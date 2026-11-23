@@ -13,15 +13,25 @@ in
   options.services.lerd =
     let
       inherit (lib) mkEnableOption mkOption;
-      inherit (lib.types) enum;
+      t = lib.types;
     in
     {
-      enable = mkEnableOption "Laravel Lerd";
-      user = mkOption {
-        type = enum config.latte.system.users;
+      enable = mkEnableOption "Laravel Lerd Env";
+
+      package = mkOption {
+        type = t.package;
+        default = inputs'.lerd.packages.default;
       };
 
-      useHostPHP = mkEnableOption "Add PHP and Composer to the host's packages";
+      user = mkOption {
+        type = t.enum config.latte.system.users;
+      };
+
+      useHostPHP = mkOption {
+        type = t.bool;
+        default = false;
+        description = "Add PHP and Composer to the host's packages";
+      };
     };
 
   config = lib.mkIf cfg.enable (
@@ -39,20 +49,23 @@ in
       '';
     in
     {
+      assertions = [
+        {
+          assertion = config.security.mkcert.rootCA.keyFile != null;
+          message = "Lerd needs a rootCA key file configured to issue certificates.";
+        }
+      ];
+
       environment.systemPackages = [
-        inputs'.lerd.packages.default
-        pkgs.nssTools
+        cfg.package
       ]
       # OPTIONAL host PHP + Composer (for editor tooling and `lerd new`'s
       # initial scaffold). lerd serves your app's PHP from containers regardless
       # of this — pin the per-project version with `lerd isolate <ver>`.
-      ++ lib.optionals cfg.useHostPHP (
-        with pkgs;
-        [
-          php84
-          php84Packages.composer
-        ]
-      );
+      ++ lib.optionals cfg.useHostPHP [
+        pkgs.php84
+        pkgs.php84Packages.composer
+      ];
 
       # 1. Rootless Podman — lerd runs everything in containers.
       virtualisation.podman.enable = true;
@@ -82,16 +95,21 @@ in
       #    Routes ONLY *.test to lerd's DNS container on 127.0.0.1:5300; everything
       #    else stays on your normal resolver, so a stopped lerd-dns can only ever
       #    break .test, never the whole internet.
-      services.resolved.enable = true;
-      services.resolved.settings.Resolve = {
-        DNS = "127.0.0.1:5300";
-        Domains = [ "~test" ];
+      services.resolved = {
+        enable = true;
+        settings.Resolve = {
+          DNS = "127.0.0.1:5300";
+          Domains = [ "~test" ];
+        };
       };
 
-      # 6. Trust lerd's mkcert root CA system-wide (curl, PHP, Node, …).
-      #    The file doesn't exist yet on a fresh install — add this line AFTER the
-      #    "First-time lerd setup" step below generates and copies it in.
-      security.pki.certificateFiles = [ ./certs/lerd-rootCA.pem ];
+      # 6. Trust lerd's mkcert root CA system-wide (curl, PHP, Node, …). Also add
+      #    the configured user to the mkcert group.
+      security.mkcert = {
+        enable = true;
+        users = [ cfg.user ];
+        rootCA.trustSystemWide = true;
+      };
 
       # 7. Point lerd's host-binary services at the Nix profile.
       #    lerd-ui and lerd-watcher exec `~/.local/bin/lerd`, where lerd would
@@ -102,8 +120,6 @@ in
       systemd.user.tmpfiles.rules = [
         "L %h/.local/bin/lerd - - - - /run/current-system/sw/bin/lerd"
       ];
-
-      # 8. (Moved to top).
 
       # 9. Wait for a real default route before rootless containers start.
       #    Every rootless quadlet is ordered after

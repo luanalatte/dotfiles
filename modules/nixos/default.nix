@@ -12,6 +12,8 @@
     ./environment
     ./hardware
     ./programs
+    ./secrets.nix
+    ./security
     ./services
     ./system
     ./users
