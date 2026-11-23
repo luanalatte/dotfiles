@@ -2,7 +2,7 @@
 
 {
   imports = [
-    ./automute.nix
+    ./alsa-disable-auto-mute.nix
   ];
 
   config = lib.mkIf config.latte.profiles.graphical.enable {

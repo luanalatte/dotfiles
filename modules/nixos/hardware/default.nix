@@ -2,10 +2,10 @@
   imports = [
     # keep-sorted start
     ./audio
-    ./gpu
     ./mouse.nix
     ./opentabletdriver.nix
     ./printers.nix
+    ./video
     # keep-sorted end
   ];
 }

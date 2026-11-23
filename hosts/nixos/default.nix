@@ -15,10 +15,7 @@
 
   latte = {
     hardware = {
-      gpu = "nvidia";
-      audio.disableAutoMute = true;
       printers.epsonL3150.enable = true;
-      nvidia.hdmiAudio = false;
     };
 
     profiles = {
@@ -30,7 +27,15 @@
     desktop.gnome.enable = true;
   };
 
-  hardware.nvidia.branch = "legacy_580";
+  hardware.alsa.autoMuteDisabledCards = [ "PCH" ];
+
+  services.xserver.videoDrivers = [ "nvidia" ];
+  hardware.nvidia = {
+    open = false;
+    branch = "legacy_580";
+    disableHdmiAudio = true;
+  };
+  environment.sessionVariables.LIBVA_DRIVER_NAME = "nvidia";
 
   hardware.opentabletdriver = {
     enable = true;
