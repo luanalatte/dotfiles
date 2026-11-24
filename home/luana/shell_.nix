@@ -13,6 +13,12 @@ in
   programs = {
     # keep-sorted start block=yes
     direnv.enable = profiles.workstation.enable;
+    devenv = {
+      enable = profiles.workstation.enable;
+      settings = {
+        shell.prompt_prefix = false;
+      };
+    };
     hyfetch.enable = true;
     jq.enable = true;
     starship = {
@@ -55,7 +61,7 @@ in
           symbol = "󱄅 ";
         };
         shlvl = {
-          disabled = false;
+          disabled = true;
           symbol = " ";
         };
         sudo = {
