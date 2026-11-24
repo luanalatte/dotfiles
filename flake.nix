@@ -18,9 +18,6 @@
 
     vice.url = "github:splitshotz/Vice";
     vice.inputs.nixpkgs.follows = "nixpkgs";
-
-    lerd.url = "github:lerd-env/lerd-nixos";
-    lerd.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =

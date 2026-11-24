@@ -79,26 +79,6 @@
         "type": "github"
       }
     },
-    "lerd": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795337072,
-        "narHash": "sha256-uN/YZGNvCibUdvhKfjINK1ziOkDCKVd6Po0OjwCCT/s=",
-        "owner": "lerd-env",
-        "repo": "lerd-nixos",
-        "rev": "d87ee79719c251e9bff417db71fc17a5501836da",
-        "type": "github"
-      },
-      "original": {
-        "owner": "lerd-env",
-        "repo": "lerd-nixos",
-        "type": "github"
-      }
-    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1790428548,
@@ -133,7 +113,6 @@
         "agenix": "agenix",
         "home-manager": "home-manager",
         "lazyvim": "lazyvim",
-        "lerd": "lerd",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "vice": "vice",

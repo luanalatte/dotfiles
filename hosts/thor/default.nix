@@ -111,12 +111,4 @@
   virtualisation.podman.enable = true;
 
   services.vice.enable = true;
-
-  services.lerd = {
-    enable = true;
-    user = "luana";
-    useHostPHP = true;
-  };
-
-  age.secrets.rootCA-key.enable = true;
 }

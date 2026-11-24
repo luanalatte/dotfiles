@@ -4,8 +4,5 @@ let
   desktop = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINVuH/pfVg2JlLJzhKzRDJr+Ykgv4Xwg4mqduYcYi+h8 root@thor";
 in
 {
-  "rootCA-key.age".publicKeys = [
-    luana
-    desktop
-  ];
+
 }
