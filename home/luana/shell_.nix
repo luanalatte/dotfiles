@@ -13,13 +13,13 @@ in
 
   programs = {
     # keep-sorted start block=yes
-    direnv.enable = profiles.workstation.enable;
     devenv = {
       enable = profiles.workstation.enable;
       settings = {
         shell.prompt_prefix = false;
       };
     };
+    direnv.enable = profiles.workstation.enable;
     hyfetch.enable = true;
     jq.enable = true;
     starship = {
