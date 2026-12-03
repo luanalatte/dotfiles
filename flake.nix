@@ -13,8 +13,8 @@
     zen-browser.url = "github:youwen5/zen-browser-flake";
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
 
-    lazyvim.url = "github:pfassina/lazyvim-nix";
-    lazyvim.inputs.nixpkgs.follows = "nixpkgs";
+    lattevim.url = "github:luanalatte/lattevim";
+    lattevim.inputs.nixpkgs.follows = "nixpkgs";
 
     vice.url = "github:splitshotz/Vice";
     vice.inputs.nixpkgs.follows = "nixpkgs";
@@ -64,12 +64,10 @@
         pkgs = pkgsFor.x86_64-linux;
         extraSpecialArgs = { inherit inputs self; };
         modules = [
-          ./home/luana/lazyvim
           self.homeModules.default
           {
             home.username = "luana";
             home.homeDirectory = "/home/luana";
-            programs.lazyvim.enable = true;
           }
         ];
       };

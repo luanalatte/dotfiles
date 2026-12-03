@@ -1,8 +1,4 @@
-{
-  config,
-  inputs,
-  ...
-}:
+{ config, ... }:
 
 {
   _class = "homeManager";
@@ -12,7 +8,6 @@
     ../generic
     ./desktop
     ./programs
-    inputs.lazyvim.homeManagerModules.default
     # keep-sorted end
   ];
 

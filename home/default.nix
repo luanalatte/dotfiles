@@ -1,8 +1,10 @@
 {
   self,
+  self',
   lib,
   config,
   inputs,
+  inputs',
   ...
 }:
 
@@ -14,7 +16,14 @@ in
     home-manager = {
       useGlobalPkgs = true;
       useUserPackages = true;
-      extraSpecialArgs = { inherit self inputs; };
+      extraSpecialArgs = {
+        inherit
+          self
+          self'
+          inputs
+          inputs'
+          ;
+      };
       backupFileExtension = "bak";
 
       users = lib.genAttrs config.latte.system.users (name: {

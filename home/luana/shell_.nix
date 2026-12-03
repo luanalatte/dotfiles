@@ -5,6 +5,7 @@ let
 in
 {
   home.shellAliases = {
+    "vim" = "nvim";
     ":q" = "exit";
     flake = "nix flake";
     "t" = "tuxedo";

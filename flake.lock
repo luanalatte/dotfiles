@@ -20,21 +20,24 @@
         "type": "github"
       }
     },
-    "flake-utils": {
+    "gift-wrap": {
       "inputs": {
-        "systems": "systems"
+        "nixpkgs": [
+          "lattevim",
+          "nixpkgs"
+        ]
       },
       "locked": {
-        "lastModified": 1731533236,
-        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "lastModified": 1773403464,
+        "narHash": "sha256-fckT48WShz/HqRgHgBKbVZCreC+Apfu3UqPZxFuL7Us=",
+        "owner": "tgirlcloud",
+        "repo": "gift-wrap",
+        "rev": "9499bc6e450d9959e2019f7122efd3b9077f333a",
         "type": "github"
       },
       "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
+        "owner": "tgirlcloud",
+        "repo": "gift-wrap",
         "type": "github"
       }
     },
@@ -58,24 +61,25 @@
         "type": "github"
       }
     },
-    "lazyvim": {
+    "lattevim": {
       "inputs": {
-        "flake-utils": "flake-utils",
+        "gift-wrap": "gift-wrap",
         "nixpkgs": [
           "nixpkgs"
-        ]
+        ],
+        "nixpkgs-master": "nixpkgs-master"
       },
       "locked": {
-        "lastModified": 1794094341,
-        "narHash": "sha256-mZayBFqS/teJY/6qezBwSa+MqzLd8es97r3RfvRUioI=",
-        "owner": "pfassina",
-        "repo": "lazyvim-nix",
-        "rev": "30f8896fa0728844905a2e34f55d93fa42e69bf9",
+        "lastModified": 1796318995,
+        "narHash": "sha256-6A0jVC3d4c8Nuh5lvCYxrG/B4UqJBARL+Nq0da2s3KY=",
+        "owner": "luanalatte",
+        "repo": "lattevim",
+        "rev": "c6938680dd0bf65f04fc7104c5c0c43e9ae2e80f",
         "type": "github"
       },
       "original": {
-        "owner": "pfassina",
-        "repo": "lazyvim-nix",
+        "owner": "luanalatte",
+        "repo": "lattevim",
         "type": "github"
       }
     },
@@ -108,30 +112,31 @@
         "url": "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.xz"
       }
     },
+    "nixpkgs-master": {
+      "locked": {
+        "lastModified": 1796055324,
+        "narHash": "sha256-feZZ4uc/3TNzJ5WY+khRW/s2o40SKHLHaJVc959vH6I=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "e6f444488610bc9ba69ddf0c3101db197aae92bd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "master",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "agenix": "agenix",
         "home-manager": "home-manager",
-        "lazyvim": "lazyvim",
+        "lattevim": "lattevim",
         "nix-flatpak": "nix-flatpak",
         "nixpkgs": "nixpkgs",
         "vice": "vice",
         "zen-browser": "zen-browser"
-      }
-    },
-    "systems": {
-      "locked": {
-        "lastModified": 1681028828,
-        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
       }
     },
     "vice": {

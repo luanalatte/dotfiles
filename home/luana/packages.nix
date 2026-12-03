@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  inputs',
   ...
 }:
 
@@ -25,6 +26,8 @@ in
         tuxedo
         # keep-sorted end
         ;
+
+      lattevim = inputs'.lattevim.packages.default;
     })
 
     (optionalAttrs profiles.graphical.enable {
